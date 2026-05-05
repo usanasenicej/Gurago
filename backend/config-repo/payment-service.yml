@@ -1,0 +1,29 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres-payment:5432/paymentdb
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://discovery-server:8761/eureka
+
+server:
+  port: 0
+
+stripe:
+  secret-key: ${STRIPE_SECRET_KEY:sk_test_...}
+  publishable-key: ${STRIPE_PUBLISHABLE_KEY:pk_test_...}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
